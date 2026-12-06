@@ -1,0 +1,28 @@
+{
+  "name": "cicd-pipeline",
+  "version": "1.0.0",
+  "description": "CI/CD pipeline for a URL shortener: PR checks, Trivy security gate, GHCR images, staging, manual approval, production and auto-rollback.",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/la13thpierre/Cicd-pipeline.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/la13thpierre/Cicd-pipeline/issues"
+  },
+  "homepage": "https://github.com/la13thpierre/Cicd-pipeline#readme",
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2"
+  }
+}
