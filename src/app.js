@@ -17,7 +17,7 @@ app.post("/shorten", (req, res) => {
   }
   const code = makeCode();
   links[code] = { url, clicks: 0 };
-  res.status(200).json({ code, short: "/" + code });
+  res.status(201).json({ code, short: "/" + code });
 });
 
 app.get("/stats/:code", (req, res) => {
