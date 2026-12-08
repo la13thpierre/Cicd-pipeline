@@ -52,3 +52,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: curl -fsS "${{ secrets.RENDER_STAGING_HOOK }}&imgURL=ghcr.io%2Fla13thpierre%2Fcicd-pipeline%3A${{ github.sha }}"
+
+  deploy-production:
+    needs: deploy-staging
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - run: curl -fsS "${{ secrets.RENDER_PRODUCTION_HOOK }}&imgURL=ghcr.io%2Fla13thpierre%2Fcicd-pipeline%3A${{ github.sha }}"
