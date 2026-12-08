@@ -46,3 +46,9 @@ jobs:
       - run: docker build -t $IMAGE:${{ github.sha }} -t $IMAGE:latest .
       - run: docker push $IMAGE:${{ github.sha }}
       - run: docker push $IMAGE:latest
+  deploy-staging:
+    needs: publish
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS "${{ secrets.RENDER_STAGING_HOOK }}&imgURL=ghcr.io%2Fla13thpierre%2Fcicd-pipeline%3A${{ github.sha }}"
