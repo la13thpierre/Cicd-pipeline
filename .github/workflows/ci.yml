@@ -27,7 +27,7 @@ jobs:
           exit-code: 1
           ignore-unfixed: true
 
-            publish:
+  publish:
     needs: build
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
