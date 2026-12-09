@@ -27,3 +27,8 @@ test("unknown code gives 404", async () => {
   const res = await request(app).get("/zzzzzz");
   expect(res.status).toBe(404);
 });
+test("version returns a sha", async () => {
+  const res = await request(app).get("/version");
+  expect(res.status).toBe(200);
+  expect(res.body.sha).toBeDefined();
+});

@@ -43,7 +43,7 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - run: docker build -t $IMAGE:${{ github.sha }} -t $IMAGE:latest .
+    - run: docker build --build-arg GIT_SHA=${{ github.sha }} -t $IMAGE:${{ github.sha }} -t $IMAGE:latest ..
       - run: docker push $IMAGE:${{ github.sha }}
       - run: docker push $IMAGE:latest
   deploy-staging:

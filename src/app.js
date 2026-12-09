@@ -9,6 +9,7 @@ function makeCode() {
 }
 
 app.get("/health", (req, res) => res.json({ status: "ok" }));
+app.get("/version", (req, res) => res.json({ sha: process.env.GIT_SHA || "dev" }));
 
 app.post("/shorten", (req, res) => {
   const url = req.body.url;
