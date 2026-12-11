@@ -81,3 +81,20 @@ jobs:
             sleep 10
           done
           exit 1
+
+  update-manifest:
+    needs: publish
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Put new image tag in manifest
+        run: sed -i "s|cicd-pipeline:.*|cicd-pipeline:${{ github.sha }}|" k8s/app.yaml
+      - name: Push to gitops branch
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git commit -am "Deploy ${{ github.sha }}"
+          git push --force origin HEAD:gitops
