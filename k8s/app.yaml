@@ -1,9 +1,16 @@
-apiVersion: apps/v1
-kind: Deployment
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
 metadata:
   name: shortener
 spec:
   replicas: 3
+  strategy:
+    canary:
+      steps:
+        - setWeight: 34
+        - pause: {duration: 30s}
+        - setWeight: 67
+        - pause: {duration: 30s}
   selector:
     matchLabels:
       app: shortener
