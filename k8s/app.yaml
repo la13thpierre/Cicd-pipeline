@@ -21,7 +21,7 @@ spec:
     spec:
       containers:
         - name: shortener
-          image: ghcr.io/la13thpierre/cicd-pipeline:latest
+          image: ghcr.io/la13thpierre/cicd-pipeline:e740745a9dc89d34b49b16ace72f2daa3dfdb0cc
           ports:
             - containerPort: 3000
           readinessProbe:
