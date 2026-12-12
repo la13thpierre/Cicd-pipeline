@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/la13thpierre/Cicd-pipeline.git
-    targetRevision: phase2
+    targetRevision: gitops
     path: k8s
   destination:
     server: https://kubernetes.default.svc
