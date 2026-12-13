@@ -50,3 +50,10 @@ Node.js, Express, Jest, Docker, GitHub Actions, Trivy, GHCR, Render.
 - A check only blocks merges if it is in the ruleset's required list.
 - Admin bypass on the production environment skips the approval gate, so I turned it off.
 - Rollback only helps if the previous version is actually good.
+## Phase 2: GitOps and canary releases
+
+The pipeline also drives a local Kubernetes cluster (kind) using GitOps.
+
+- After every merge to main, an `update-manifest` job writes the new commit SHA into `k8s/app.yaml` and pushes it to a `gitops` branch.
+- Argo CD watches that branch and keeps the cluster matching it, so nobody runs `kubectl apply` by hand.
+- The app runs as an Argo Rollouts canary: a new version gets about a third of the pods, then two thirds, then all of them, with a pause between each step.
