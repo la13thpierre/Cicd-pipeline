@@ -1,12 +1,44 @@
 const express = require("express");
+const client = require("prom-client");
 const app = express();
 app.use(express.json());
+
+const requests = new client.Counter({
+  name: "http_requests_total",
+  help: "Total HTTP requests",
+  labelNames: ["method", "route", "status"],
+});
+
+const duration = new client.Histogram({
+  name: "http_request_duration_seconds",
+  help: "Request duration in seconds",
+  labelNames: ["method", "route", "status"],
+});
+
+app.use((req, res, next) => {
+  const end = duration.startTimer();
+  res.on("finish", () => {
+    const labels = {
+      method: req.method,
+      route: req.route ? req.route.path : "unmatched",
+      status: res.statusCode,
+    };
+    requests.inc(labels);
+    end(labels);
+  });
+  next();
+});
 
 const links = {};
 
 function makeCode() {
   return Math.random().toString(36).slice(2, 8);
 }
+
+app.get("/metrics", async (req, res) => {
+  res.set("Content-Type", client.register.contentType);
+  res.end(await client.register.metrics());
+});
 
 app.get("/health", (req, res) => res.json({ status: "ok" }));
 app.get("/version", (req, res) => res.json({ sha: process.env.GIT_SHA || "dev" }));
