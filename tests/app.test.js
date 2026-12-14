@@ -32,3 +32,12 @@ test("version returns a sha", async () => {
   expect(res.status).toBe(200);
   expect(res.body.sha).toBeDefined();
 });
+
+test("GET /metrics exposes request counters", async () => {
+  const request = require("supertest");
+  const app = require("../src/app");
+  await request(app).get("/health");
+  const res = await request(app).get("/metrics");
+  expect(res.status).toBe(200);
+  expect(res.text).toContain("http_requests_total");
+});
