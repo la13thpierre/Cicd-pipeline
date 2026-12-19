@@ -41,3 +41,11 @@ test("GET /metrics exposes request counters", async () => {
   expect(res.status).toBe(200);
   expect(res.text).toContain("http_requests_total");
 });
+
+test("GET / serves the front page", async () => {
+  const request = require("supertest");
+  const app = require("../src/app");
+  const res = await request(app).get("/");
+  expect(res.status).toBe(200);
+  expect(res.text).toContain("<html");
+});

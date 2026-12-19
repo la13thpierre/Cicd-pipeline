@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shorty</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f1220; color: #eef; margin: 0; display: grid; place-items: center; min-height: 100vh; }
+    main { width: min(520px, 90vw); text-align: center; }
+    h1 { font-size: 2.4rem; margin-bottom: .2em; }
+    p { color: #99a; }
+    form { display: flex; gap: .5rem; margin-top: 1.5rem; }
+    input { flex: 1; padding: .8rem; border-radius: 8px; border: 1px solid #334; background: #181c30; color: #eef; font-size: 1rem; }
+    button { padding: .8rem 1.2rem; border: 0; border-radius: 8px; background: #6c7bff; color: white; font-size: 1rem; cursor: pointer; }
+    #result { margin-top: 1.5rem; font-size: 1.1rem; }
+    a { color: #9fb0ff; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Shorty</h1>
+    <p>Paste a long link, get a short one.</p>
+    <form id="form">
+      <input id="url" type="url" placeholder="https://example.com/very/long/link" required>
+      <button type="submit">Shorten</button>
+    </form>
+    <div id="result"></div>
+  </main>
+  <script>
+    document.getElementById("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const result = document.getElementById("result");
+      const res = await fetch("/shorten", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: document.getElementById("url").value })
+      });
+      const data = await res.json();
+      if (!res.ok) { result.textContent = data.error; return; }
+      const full = location.origin + data.short;
+      result.innerHTML = 'Your link: <a href="' + full + '">' + full + "</a>";
+    });
+  </script>
+</body>
+</html>
