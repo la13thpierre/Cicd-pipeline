@@ -20,7 +20,8 @@
   "homepage": "https://github.com/la13thpierre/Cicd-pipeline#readme",
   "dependencies": {
     "express": "^5.3.0",
-    "prom-client": "^15.1.3"
+    "prom-client": "^15.1.3",
+    "redis": "^6.4.0"
   },
   "devDependencies": {
     "jest": "^30.5.2",
